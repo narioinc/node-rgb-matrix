@@ -1,26 +1,43 @@
 var express = require('express');
 var router = express.Router();
+var utils = require('../utils/utils');
 
-
-/* GET home page. */
-router.get('/', function(req, res, next) {
-  res.json({});
+/* GET server & matrix status */
+router.get('/', function (req, res) {
+  var rgbmatrix = req.app.get('matrix');
+  var config = req.app.get('matrixConfig');
+  res.json({
+    status: 'ok',
+    width: rgbmatrix.width(),
+    height: rgbmatrix.height(),
+    profile: config ? config.profileName : 'custom',
+    fps: utils.getFpsStats(),
+  });
 });
 
-/* GET home page. */
-router.post('/mode', function(req, res, next) {
-  var rgbmatrix = req.app.get('matrix');
-  res.json({"status": "mode set"})
+/* POST mode */
+router.post('/mode', function (req, res) {
+  res.json({ status: 'mode set', mode: req.body.mode || null });
 });
 
-router.post('/settings', function(req, res, next) {
+/* POST runtime settings (brightness, fpsLogging) */
+router.post('/settings', function (req, res) {
   var rgbmatrix = req.app.get('matrix');
-  reqBody = req.body;
-  console.log(reqBody); 
-  if(reqBody.brightness){
-    rgbmatrix.brightness(reqBody.brightness).sync()
+  var reqBody = req.body || {};
+
+  if (typeof reqBody.brightness === 'number') {
+    var clamped = Math.max(0, Math.min(100, reqBody.brightness));
+    rgbmatrix.brightness(clamped).sync();
   }
-  res.json({"status": "mode set"})
+
+  if (typeof reqBody.fpsLogging === 'boolean') {
+    utils.setFpsLogging(reqBody.fpsLogging);
+  }
+
+  res.json({
+    status: 'settings updated',
+    fps: utils.getFpsStats(),
+  });
 });
 
 module.exports = router;

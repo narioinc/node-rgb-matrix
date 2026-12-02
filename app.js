@@ -1,15 +1,13 @@
 var createError = require('http-errors');
 var express = require('express');
-var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 const matrix = require('rpi-led-matrix');
-//const { createCanvas, loadImage } = require('canvas')
-//const canvas = createCanvas(128, 64)
+const Konva = require('konva');
+const { buildMatrixConfig } = require('./utils/deviceProfiles');
 
 var indexRouter = require('./routes/index');
 var demoRouter = require('./routes/demo');
-
 
 var app = express();
 
@@ -19,8 +17,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 
 app.use('/', indexRouter);
-app.use('/demo', demoRouter)
-
+app.use('/demo', demoRouter);
 
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {
@@ -29,49 +26,34 @@ app.use(function (req, res, next) {
 
 // error handler
 app.use(function (err, req, res, next) {
-  // set locals, only providing error in development
-  res.locals.message = err.message;
-  res.locals.error = req.app.get('env') === 'development' ? err : {};
-
-  // render the error page
-  res.status(err.status || 500);
+  res.status(err.status || 500).json({
+    error: err.message,
+    ...(req.app.get('env') === 'development' ? { stack: err.stack } : {}),
+  });
 });
 
 //*************************** */
-// Create RGBMATRIX object and configure it
-//
+// Create RGBMATRIX object and configure it (supports DEVICE_PROFILE + env overrides)
 //**************************** */
-const matrixOptions = {
-  ...matrix.LedMatrix.defaultMatrixOptions(),
-  rows: 64,
-  cols: 64,
-  chainLength: 2,
-  hardwareMapping: matrix.GpioMapping.Regular,
-  parallel: 1,
-}
+const config = buildMatrixConfig(matrix);
+console.log(`Active device profile: ${config.profileName} (${config.profileDescription})`);
+console.log("matrix options:", JSON.stringify(config.matrixOptions, null, 2));
+console.log("runtime options:", JSON.stringify(config.runtimeOptions, null, 2));
 
-console.log("matrix options: ", JSON.stringify(matrixOptions, null, 2))
-
-const runtimeOptions = {
-  ...matrix.LedMatrix.defaultRuntimeOptions(),
-  gpioSlowdown: 4,
-  dropPrivileges: matrix.RuntimeFlag.Off
-}
-
-const rgbmatrix = new matrix.LedMatrix(matrixOptions, runtimeOptions);
-rgbmatrix.brightness(50).sync();
+const rgbmatrix = new matrix.LedMatrix(config.matrixOptions, config.runtimeOptions);
+rgbmatrix.brightness(config.brightness).sync();
 app.set("matrix", rgbmatrix);
+app.set("matrixConfig", config);
 
 /************************************
  *  Initiate Konva Objects
- * 
  ************************************/
-var Konva = require('konva');
+Konva.pixelRatio = 1;
 var stage = new Konva.Stage({
   width: rgbmatrix.width(),
   height: rgbmatrix.height(),
 });
 
-app.set("stage", stage)
+app.set("stage", stage);
 
 module.exports = app;

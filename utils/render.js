@@ -31,8 +31,10 @@ var Mouse = Matter.Mouse;
         const skip = Symbol('skip');
         const start = Date.now();
         let time = start;
+        let timerId = null;
         
         const animFrame = () => {
+          timerId = null;
           const fns = funcs.slice();
           funcs.length = 0;
         
@@ -43,20 +45,25 @@ var Mouse = Matter.Mouse;
           for(const f of fns)
             if(f !== skip) f(dt);
         
-          while(time <= t + t1 / 4) time += t1;
-          setTimeout(animFrame, time - t);
+          // Only keep scheduling frames while there are active callbacks
+          if (funcs.length > 0) {
+            while(time <= t + t1 / 4) time += t1;
+            timerId = setTimeout(animFrame, Math.max(0, time - t));
+          }
         };
         
         const requestAnimationFrame = func => {
           funcs.push(func);
+          if (timerId === null) {
+            time = Date.now();
+            timerId = setTimeout(animFrame, 1e3 / fps);
+          }
           return funcs.length - 1;
         };
         
         const cancelAnimationFrame = id => {
           funcs[id] = skip;
         };
-        
-        animFrame();    
 
     if (typeof window !== 'undefined') {
         _requestAnimationFrame = window.requestAnimationFrame || window.webkitRequestAnimationFrame

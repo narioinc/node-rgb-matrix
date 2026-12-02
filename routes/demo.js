@@ -1,46 +1,27 @@
 var express = require('express');
 var router = express.Router();
-var demoController = require('../controllers/demo')
+var demoController = require('../controllers/demo');
 
+router.get('/:demoId', function (req, res) {
+  var rgbmatrix = req.app.get('matrix');
+  var stage = req.app.get('stage');
+  var demoId = req.params.demoId;
 
-router.get('/:demoId', function (req, res, next) {
-    //clearInterval(intervalId);
-    var rgbmatrix = req.app.get('matrix');
-    var stage = req.app.get("stage")
-    console.log("running demo")
-    switch (req.params.demoId) {
-        case '0':
-            console.log("demo 0 requested")
-            demoController.d0(rgbmatrix);
-            break;
-        case '1':
-            console.log("demo 1 requested")
-            demoController.d1(rgbmatrix);
-            break;
-        case '2':
-            console.log("demo 2 requested")
-            demoController.d2(rgbmatrix, stage);
-            break;
-        case '3':
-            console.log("demo 3 requested")
-            demoController.d3(rgbmatrix, stage);
-            break;
-        case '4':
-            console.log("demo 4 requested")
-            demoController.d4(rgbmatrix, stage);
-            break;
-        case '5':
-            console.log("demo 5 requested")
-            demoController.d5(rgbmatrix, stage);
-            break;
-        case '6':
-            console.log("demo 6 requested")
-            demoController.d6(rgbmatrix, stage);
-            break;
+  // Always stop any previously running demo before starting the next one
+  demoController.stop(rgbmatrix, stage);
 
-    }
+  var handler = demoController['d' + demoId];
+  if (typeof handler !== 'function') {
+    return res.status(404).json({
+      error: 'Unknown demoId: ' + demoId,
+      available: ['0', '1', '2', '3', '4', '5', '6'],
+    });
+  }
 
-    res.json({ "status": "Demo running" });
+  console.log('demo ' + demoId + ' requested');
+  handler(rgbmatrix, stage);
+
+  res.json({ status: 'Demo running', demoId: demoId });
 });
 
 module.exports = router;
