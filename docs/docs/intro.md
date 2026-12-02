@@ -4,6 +4,14 @@ sidebar_position: 1
 title: Introduction
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+<img
+  src={useBaseUrl('/img/banner.svg')}
+  alt="node-rgb-matrix — 60 FPS Canvas Engine for HUB75 RGB LED Matrices"
+  className="matrix-banner"
+/>
+
 # node-rgb-matrix
 
 **`node-rgb-matrix`** is a Node.js + Express server for controlling **HUB75 RGB LED matrix panels** on Raspberry Pi using standard HTML5 Canvas libraries (**node-canvas**, **Konva**, **GSAP**, and **Matter.js**) at up to **60 FPS**.

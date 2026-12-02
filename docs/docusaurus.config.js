@@ -5,13 +5,19 @@ import { themes as prismThemes } from 'prism-react-renderer';
 const config = {
   title: 'node-rgb-matrix',
   tagline: '60 FPS HTML5 Canvas, Konva, GSAP & Matter.js rendering for HUB75 RGB LED Matrices',
+  favicon: 'img/favicon.svg',
   url: 'https://narioinc.github.io',
   baseUrl: '/node-rgb-matrix/',
   organizationName: 'narioinc',
   projectName: 'node-rgb-matrix',
   trailingSlash: false,
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
+
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
+  },
 
   i18n: {
     defaultLocale: 'en',
@@ -39,8 +45,18 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
+      image: 'img/banner.svg',
+      colorMode: {
+        defaultMode: 'dark',
+        disableSwitch: false,
+        respectPrefersColorScheme: true,
+      },
       navbar: {
         title: 'node-rgb-matrix',
+        logo: {
+          alt: 'node-rgb-matrix LED logo',
+          src: 'img/logo.svg',
+        },
         items: [
           {
             type: 'docSidebar',

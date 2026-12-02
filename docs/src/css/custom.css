@@ -1,20 +1,70 @@
+/**
+ * RGB LED Matrix Theme Palette
+ * Matches the vector banner (assets/banner.svg):
+ *   Cyan   #00E5FF
+ *   Violet #7C3AED
+ *   Pink   #FF2E93
+ *   Lime   #39FF14
+ *   PCB    #070B14 / #0D1426
+ */
+
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
-  --ifm-code-font-size: 95%;
+  --ifm-color-primary: #0284c7;
+  --ifm-color-primary-dark: #0369a1;
+  --ifm-color-primary-darker: #075985;
+  --ifm-color-primary-darkest: #0c4a6e;
+  --ifm-color-primary-light: #0ea5e9;
+  --ifm-color-primary-lighter: #38bdf8;
+  --ifm-color-primary-lightest: #7dd3fc;
+
+  --rgb-accent-cyan: #00e5ff;
+  --rgb-accent-violet: #7c3aed;
+  --rgb-accent-magenta: #ff2e93;
+  --rgb-accent-lime: #39ff14;
+
+  --ifm-code-font-size: 94%;
+  --ifm-navbar-shadow: 0 1px 0 rgba(15, 23, 42, 0.08);
 }
 
 [data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
+  --ifm-color-primary: #00e5ff;
+  --ifm-color-primary-dark: #00cee6;
+  --ifm-color-primary-darker: #00c2d9;
+  --ifm-color-primary-darkest: #00a0b3;
+  --ifm-color-primary-light: #26ebff;
+  --ifm-color-primary-lighter: #4deeff;
+  --ifm-color-primary-lightest: #80f4ff;
+
+  --ifm-background-color: #070b14;
+  --ifm-background-surface-color: #0d1426;
+  --ifm-navbar-background-color: #0a1020;
+  --ifm-footer-background-color: #050810;
+  --ifm-toc-border-color: #1e293b;
+  --ifm-hr-border-color: #1e293b;
+  --ifm-table-border-color: #1e293b;
+  --ifm-table-stripe-background: rgba(30, 41, 59, 0.35);
+  --ifm-navbar-shadow: 0 1px 0 rgba(0, 229, 255, 0.16);
+}
+
+/* Subtle RGB gradient accent bar at top of navbar */
+.navbar {
+  border-top: 2px solid transparent;
+  border-image: linear-gradient(90deg, #00e5ff 0%, #7c3aed 50%, #ff2e93 100%) 1;
+}
+
+/* Hero vector banner styling inside docs */
+.matrix-banner {
+  width: 100%;
+  border-radius: 14px;
+  margin: 0 0 1.5rem 0;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  display: block;
+}
+
+[data-theme='dark'] .menu__link--active {
+  background: rgba(0, 229, 255, 0.1);
+}
+
+[data-theme='dark'] .prism-code {
+  border: 1px solid #1e293b;
 }

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="node-rgb-matrix logo">
+  <defs>
+    <linearGradient id="logoBezel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0B0F1A"/>
+    </linearGradient>
+    <linearGradient id="logoBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="50%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#FF2E93"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#logoBezel)" stroke="url(#logoBorder)" stroke-width="2.5"/>
+  <!-- 3x3 LED Matrix Dots -->
+  <circle cx="19" cy="19" r="5" fill="#00E5FF"/>
+  <circle cx="32" cy="19" r="5" fill="#38BDF8"/>
+  <circle cx="45" cy="19" r="5" fill="#1E293B"/>
+
+  <circle cx="19" cy="32" r="5" fill="#39FF14"/>
+  <circle cx="32" cy="32" r="5" fill="#8B5CF6"/>
+  <circle cx="45" cy="32" r="5" fill="#FF2E93"/>
+
+  <circle cx="19" cy="45" r="5" fill="#1E293B"/>
+  <circle cx="32" cy="45" r="5" fill="#FFB800"/>
+  <circle cx="45" cy="45" r="5" fill="#FF2E93"/>
+</svg>

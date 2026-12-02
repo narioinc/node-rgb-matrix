@@ -1,4 +1,19 @@
-![node-rgb-matrix](https://raw.githubusercontent.com/narioinc/node-rgb-matrix/main/header.png)
+<p align="center">
+  <a href="https://narioinc.github.io/node-rgb-matrix/">
+    <img src="./assets/banner.svg" alt="node-rgb-matrix — 60 FPS Canvas Engine for HUB75 RGB LED Matrices" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://narioinc.github.io/node-rgb-matrix/">
+    <img src="https://img.shields.io/badge/Docs-narioinc.github.io%2Fnode--rgb--matrix-00E5FF?style=for-the-badge&logo=docusaurus&logoColor=070B14&labelColor=0D1426" alt="Documentation" />
+  </a>
+  <a href="https://narioinc.github.io/node-rgb-matrix/guides/device-optimization">
+    <img src="https://img.shields.io/badge/Device_Optimization-60_FPS_Guide-FF2E93?style=for-the-badge&logo=raspberrypi&logoColor=white&labelColor=0D1426" alt="Device Optimization Guide" />
+  </a>
+</p>
+
+> **Full Documentation:** **[https://narioinc.github.io/node-rgb-matrix/](https://narioinc.github.io/node-rgb-matrix/)**
 
 # node-rgb-matrix
 

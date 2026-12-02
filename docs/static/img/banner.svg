@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="node-rgb-matrix banner">
+  <defs>
+    <!-- Background gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="55%" stop-color="#0D1426"/>
+      <stop offset="100%" stop-color="#130E24"/>
+    </linearGradient>
+
+    <!-- Title accent gradient -->
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="50%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#FF2E93"/>
+    </linearGradient>
+
+    <!-- Matrix panel bezel gradient -->
+    <linearGradient id="bezelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+
+    <!-- Soft ambient glow -->
+    <radialGradient id="glowCyan" cx="25%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowMagenta" cx="85%" cy="35%" r="40%">
+      <stop offset="0%" stop-color="#FF2E93" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#FF2E93" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- LED glow filter -->
+    <filter id="ledGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Subtle background dot pattern -->
+    <pattern id="bgGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1E293B" opacity="0.6"/>
+    </pattern>
+  </defs>
+
+  <!-- Main card background -->
+  <rect width="1200" height="360" rx="20" fill="url(#bgGrad)"/>
+  <rect width="1200" height="360" rx="20" fill="url(#bgGrid)"/>
+  <rect width="1200" height="360" rx="20" fill="url(#glowCyan)"/>
+  <rect width="1200" height="360" rx="20" fill="url(#glowMagenta)"/>
+  <rect x="1.5" y="1.5" width="1197" height="357" rx="19" fill="none" stroke="url(#titleGrad)" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- Subtle PCB circuit traces on right -->
+  <g stroke="#1E293B" stroke-width="1.5" fill="none" opacity="0.75">
+    <path d="M440 70 H510 L530 90 H570"/>
+    <path d="M440 290 H500 L520 270 H560"/>
+    <path d="M1080 50 H1140 L1160 70 V140"/>
+    <path d="M1090 310 H1145 L1165 290 V220"/>
+    <circle cx="570" cy="90" r="3" fill="#00E5FF" opacity="0.5"/>
+    <circle cx="560" cy="270" r="3" fill="#FF2E93" opacity="0.5"/>
+  </g>
+
+  <!-- Left: Stylized HUB75 RGB LED Matrix Panel -->
+  <g transform="translate(56, 54)">
+    <!-- Outer PCB bezel -->
+    <rect x="0" y="0" width="368" height="252" rx="16" fill="url(#bezelGrad)" stroke="#334155" stroke-width="2"/>
+    <!-- Inner dark LED screen -->
+    <rect x="14" y="14" width="340" height="224" rx="10" fill="#050810" stroke="#1E293B" stroke-width="1"/>
+
+    <!-- Mounting screw holes -->
+    <circle cx="9" cy="9" r="3" fill="#0B0F1A" stroke="#475569" stroke-width="1"/>
+    <circle cx="359" cy="9" r="3" fill="#0B0F1A" stroke="#475569" stroke-width="1"/>
+    <circle cx="9" cy="243" r="3" fill="#0B0F1A" stroke="#475569" stroke-width="1"/>
+    <circle cx="359" cy="243" r="3" fill="#0B0F1A" stroke="#475569" stroke-width="1"/>
+
+    <!-- Unlit LED matrix background grid (14x9) -->
+    <g fill="#11192C">
+      <!-- Row 0 -->
+      <circle cx="36" cy="36" r="6"/><circle cx="60" cy="36" r="6"/><circle cx="84" cy="36" r="6"/><circle cx="108" cy="36" r="6"/><circle cx="132" cy="36" r="6"/><circle cx="156" cy="36" r="6"/><circle cx="180" cy="36" r="6"/><circle cx="204" cy="36" r="6"/><circle cx="228" cy="36" r="6"/><circle cx="252" cy="36" r="6"/><circle cx="276" cy="36" r="6"/><circle cx="300" cy="36" r="6"/><circle cx="324" cy="36" r="6"/>
+      <!-- Row 1 -->
+      <circle cx="36" cy="60" r="6"/><circle cx="60" cy="60" r="6"/><circle cx="84" cy="60" r="6"/><circle cx="108" cy="60" r="6"/><circle cx="132" cy="60" r="6"/><circle cx="156" cy="60" r="6"/><circle cx="180" cy="60" r="6"/><circle cx="204" cy="60" r="6"/><circle cx="228" cy="60" r="6"/><circle cx="252" cy="60" r="6"/><circle cx="276" cy="60" r="6"/><circle cx="300" cy="60" r="6"/><circle cx="324" cy="60" r="6"/>
+      <!-- Row 2 -->
+      <circle cx="36" cy="84" r="6"/><circle cx="60" cy="84" r="6"/><circle cx="84" cy="84" r="6"/><circle cx="108" cy="84" r="6"/><circle cx="132" cy="84" r="6"/><circle cx="156" cy="84" r="6"/><circle cx="180" cy="84" r="6"/><circle cx="204" cy="84" r="6"/><circle cx="228" cy="84" r="6"/><circle cx="252" cy="84" r="6"/><circle cx="276" cy="84" r="6"/><circle cx="300" cy="84" r="6"/><circle cx="324" cy="84" r="6"/>
+      <!-- Row 3 -->
+      <circle cx="36" cy="108" r="6"/><circle cx="60" cy="108" r="6"/><circle cx="84" cy="108" r="6"/><circle cx="108" cy="108" r="6"/><circle cx="132" cy="108" r="6"/><circle cx="156" cy="108" r="6"/><circle cx="180" cy="108" r="6"/><circle cx="204" cy="108" r="6"/><circle cx="228" cy="108" r="6"/><circle cx="252" cy="108" r="6"/><circle cx="276" cy="108" r="6"/><circle cx="300" cy="108" r="6"/><circle cx="324" cy="108" r="6"/>
+      <!-- Row 4 -->
+      <circle cx="36" cy="132" r="6"/><circle cx="60" cy="132" r="6"/><circle cx="84" cy="132" r="6"/><circle cx="108" cy="132" r="6"/><circle cx="132" cy="132" r="6"/><circle cx="156" cy="132" r="6"/><circle cx="180" cy="132" r="6"/><circle cx="204" cy="132" r="6"/><circle cx="228" cy="132" r="6"/><circle cx="252" cy="132" r="6"/><circle cx="276" cy="132" r="6"/><circle cx="300" cy="132" r="6"/><circle cx="324" cy="132" r="6"/>
+      <!-- Row 5 -->
+      <circle cx="36" cy="156" r="6"/><circle cx="60" cy="156" r="6"/><circle cx="84" cy="156" r="6"/><circle cx="108" cy="156" r="6"/><circle cx="132" cy="156" r="6"/><circle cx="156" cy="156" r="6"/><circle cx="180" cy="156" r="6"/><circle cx="204" cy="156" r="6"/><circle cx="228" cy="156" r="6"/><circle cx="252" cy="156" r="6"/><circle cx="276" cy="156" r="6"/><circle cx="300" cy="156" r="6"/><circle cx="324" cy="156" r="6"/>
+      <!-- Row 6 -->
+      <circle cx="36" cy="180" r="6"/><circle cx="60" cy="180" r="6"/><circle cx="84" cy="180" r="6"/><circle cx="108" cy="180" r="6"/><circle cx="132" cy="180" r="6"/><circle cx="156" cy="180" r="6"/><circle cx="180" cy="180" r="6"/><circle cx="204" cy="180" r="6"/><circle cx="228" cy="180" r="6"/><circle cx="252" cy="180" r="6"/><circle cx="276" cy="180" r="6"/><circle cx="300" cy="180" r="6"/><circle cx="324" cy="180" r="6"/>
+      <!-- Row 7 -->
+      <circle cx="36" cy="204" r="6"/><circle cx="60" cy="204" r="6"/><circle cx="84" cy="204" r="6"/><circle cx="108" cy="204" r="6"/><circle cx="132" cy="204" r="6"/><circle cx="156" cy="204" r="6"/><circle cx="180" cy="204" r="6"/><circle cx="204" cy="204" r="6"/><circle cx="228" cy="204" r="6"/><circle cx="252" cy="204" r="6"/><circle cx="276" cy="204" r="6"/><circle cx="300" cy="204" r="6"/><circle cx="324" cy="204" r="6"/>
+    </g>
+
+    <!-- Illuminated RGB Spectrum Wave LEDs -->
+    <g filter="url(#ledGlow)">
+      <!-- Cyan wave crest -->
+      <circle cx="36" cy="132" r="6.2" fill="#00E5FF"/>
+      <circle cx="60" cy="108" r="6.2" fill="#00E5FF"/>
+      <circle cx="84" cy="84" r="6.2" fill="#00E5FF"/>
+      <circle cx="108" cy="60" r="6.2" fill="#22D3EE"/>
+      <circle cx="132" cy="60" r="6.2" fill="#38BDF8"/>
+      <circle cx="156" cy="84" r="6.2" fill="#6366F1"/>
+      <circle cx="180" cy="108" r="6.2" fill="#8B5CF6"/>
+      <circle cx="204" cy="132" r="6.2" fill="#A855F7"/>
+      <circle cx="228" cy="156" r="6.2" fill="#EC4899"/>
+      <circle cx="252" cy="156" r="6.2" fill="#FF2E93"/>
+      <circle cx="276" cy="132" r="6.2" fill="#FF2E93"/>
+      <circle cx="300" cy="108" r="6.2" fill="#FB7185"/>
+      <circle cx="324" cy="84" r="6.2" fill="#FFB800"/>
+
+      <!-- Secondary harmonic LEDs -->
+      <circle cx="60" cy="132" r="5.5" fill="#00E5FF" opacity="0.55"/>
+      <circle cx="84" cy="108" r="5.5" fill="#00E5FF" opacity="0.65"/>
+      <circle cx="108" cy="84" r="5.5" fill="#38BDF8" opacity="0.7"/>
+      <circle cx="132" cy="84" r="5.5" fill="#6366F1" opacity="0.65"/>
+      <circle cx="156" cy="108" r="5.5" fill="#8B5CF6" opacity="0.6"/>
+      <circle cx="180" cy="132" r="5.5" fill="#A855F7" opacity="0.65"/>
+      <circle cx="204" cy="156" r="5.5" fill="#EC4899" opacity="0.65"/>
+      <circle cx="228" cy="180" r="5.5" fill="#FF2E93" opacity="0.55"/>
+      <circle cx="252" cy="180" r="5.5" fill="#FF2E93" opacity="0.55"/>
+      <circle cx="276" cy="156" r="5.5" fill="#FB7185" opacity="0.65"/>
+      <circle cx="300" cy="132" r="5.5" fill="#FFB800" opacity="0.7"/>
+
+      <!-- Neon Lime & Amber accent pixels (physics/canvas spark) -->
+      <circle cx="60" cy="180" r="6" fill="#39FF14"/>
+      <circle cx="84" cy="180" r="6" fill="#39FF14" opacity="0.75"/>
+      <circle cx="108" cy="156" r="6" fill="#39FF14"/>
+      <circle cx="132" cy="180" r="6" fill="#FFB800"/>
+      <circle cx="156" cy="204" r="6" fill="#FFB800" opacity="0.8"/>
+      <circle cx="276" cy="60" r="6" fill="#39FF14"/>
+      <circle cx="300" cy="60" r="6" fill="#00E5FF"/>
+    </g>
+
+    <!-- HUB75 ribbon label on bezel -->
+    <text x="184" y="247" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9" letter-spacing="2.5" fill="#64748B">HUB75 · 128×64 RGB MATRIX</text>
+  </g>
+
+  <!-- Right: Typography & Feature Pills -->
+  <g transform="translate(474, 88)">
+    <!-- Eyebrow tag -->
+    <rect x="0" y="0" width="212" height="26" rx="13" fill="#0F172A" stroke="#00E5FF" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="16" cy="13" r="4" fill="#39FF14" filter="url(#ledGlow)"/>
+    <text x="29" y="17" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1" fill="#94A3B8">60 FPS CANVAS ENGINE</text>
+
+    <!-- Main title -->
+    <text x="0" y="88" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="-1.5" fill="#F8FAFC">node-<tspan fill="url(#titleGrad)">rgb-matrix</tspan></text>
+
+    <!-- Subtitle -->
+    <text x="2" y="126" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#CBD5E1">
+      HTML5 Canvas, Konva, GSAP &amp; Matter.js for Raspberry Pi LED Panels
+    </text>
+
+    <!-- Feature pills -->
+    <g transform="translate(0, 152)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600">
+      <rect x="0" y="0" width="116" height="32" rx="8" fill="#0E2233" stroke="#00E5FF" stroke-opacity="0.5"/>
+      <text x="58" y="20.5" text-anchor="middle" fill="#00E5FF">node-canvas</text>
+
+      <rect x="128" y="0" width="84" height="32" rx="8" fill="#1D1433" stroke="#8B5CF6" stroke-opacity="0.5"/>
+      <text x="170" y="20.5" text-anchor="middle" fill="#C4B5FD">Konva</text>
+
+      <rect x="224" y="0" width="76" height="32" rx="8" fill="#11281B" stroke="#39FF14" stroke-opacity="0.45"/>
+      <text x="262" y="20.5" text-anchor="middle" fill="#4ADE80">GSAP</text>
+
+      <rect x="312" y="0" width="104" height="32" rx="8" fill="#2E1025" stroke="#FF2E93" stroke-opacity="0.5"/>
+      <text x="364" y="20.5" text-anchor="middle" fill="#F472B6">Matter.js</text>
+
+      <rect x="428" y="0" width="128" height="32" rx="8" fill="#291E0B" stroke="#FFB800" stroke-opacity="0.5"/>
+      <text x="492" y="20.5" text-anchor="middle" fill="#FCD34D">Raspberry Pi</text>
+    </g>
+  </g>
+</svg>
